@@ -82,8 +82,16 @@ android {
         applicationId "com.numerical_analysis_app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 10000
+        versionName "1.0.0"
+        externalNativeBuild {
+            cmake {
+                // react-native-google-mobile-ads 17.6.0 이 함께 배포하는 코드젠 C++ 가
+                // RN 0.89 에서 deprecated 된 invokeJavaMethod 를 써서 -Werror 에 걸린다.
+                // 라이브러리가 새 코드로 바뀌면 지워도 된다.
+                cppFlags "-Wno-error=deprecated-declarations"
+            }
+        }
     }
     signingConfigs {
         debug {

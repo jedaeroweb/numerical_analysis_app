@@ -6,6 +6,8 @@ buildscript {
         targetSdkVersion = 37
         ndkVersion = "28.2.13676358"
         kotlinVersion = "2.3.21"
+        // async-storage가 Room에 쓰는 KSP. 자동 선택표가 Kotlin 2.3을 몰라 직접 정한다.
+        kspVersion = "2.3.15"
     }
     repositories {
         google()
