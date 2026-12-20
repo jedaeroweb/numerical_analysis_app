@@ -143,10 +143,10 @@ jobs:
           set -o pipefail
 
           xcodebuild \
-            -workspace ios/parcel_sorter.xcworkspace \
-            -scheme parcel_sorter \
+            -workspace ios/numerical_analysis.xcworkspace \
+            -scheme numerical_analysis \
             -configuration Release \
-            -archivePath build/parcel_sorter.xcarchive \
+            -archivePath build/numerical_analysis.xcarchive \
             CODE_SIGN_STYLE=Manual \
             DEVELOPMENT_TEAM=${{ secrets.APPLE_TEAM_ID }} \
             PRODUCT_BUNDLE_IDENTIFIER=kr.co.jedaeroweb.na \
@@ -185,7 +185,7 @@ jobs:
       - name: Export IPA
         run: |
           xcodebuild -exportArchive \
-            -archivePath build/parcel_sorter.xcarchive \
+            -archivePath build/numerical_analysis.xcarchive \
             -exportPath build \
             -exportOptionsPlist ios/exportOptions.plist \
             -allowProvisioningUpdates
