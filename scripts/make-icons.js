@@ -199,6 +199,9 @@ for (const image of contents.images) {
     'remove',
     '-alpha',
     'off',
+    '-strip',
+    '-define',
+    'png:color-type=2',
     path.join(iosDir, filename),
   ]);
   image.filename = filename;
@@ -206,6 +209,55 @@ for (const image of contents.images) {
 fs.writeFileSync(
   path.join(iosDir, 'Contents.json'),
   JSON.stringify(contents, null, 2) + '\n',
+);
+
+// Google Play 등록 정보용(앱에는 들어가지 않고 Play Console 에 직접 올린다)
+// 그래픽 이미지: 여러 언어에서 같이 쓰도록 글자 없이, 화면 전체에 그래프를 그린다.
+const FW = 1024;
+const FH = 500;
+const fx = x => FW / 2 + x * 120;
+const fy = y => 335 - y * 38;
+const gridLines = [];
+for (let x = -4; x <= 4; x++) if (x) gridLines.push(`M${fx(x)} 0V${FH}`);
+for (let y = -4; y <= 8; y += 2) if (y) gridLines.push(`M0 ${fy(y)}H${FW}`);
+const curve = [];
+for (let i = 0; i <= 400; i++) {
+  const x = -2.7 + (5.4 * i) / 400;
+  curve.push(`${fx(x).toFixed(2)} ${fy(f(x)).toFixed(2)}`);
+}
+const feature = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${FW} ${FH}">
+  <defs>${gradient}</defs>
+  <rect width="${FW}" height="${FH}" fill="url(#bg)"/>
+  <path d="${gridLines.join('')}" stroke="#ffffff" stroke-opacity="0.13" stroke-width="4"/>
+  <path d="M${fx(0)} 0V${FH}" stroke="#ffffff" stroke-opacity="0.3" stroke-width="5"/>
+  <path d="M0 ${fy(0)}H${FW}" stroke="#ffffff" stroke-opacity="0.55" stroke-width="7"/>
+  <path d="M${curve.join('L')}" fill="none" stroke="${CURVE}" stroke-width="18" stroke-linejoin="round"/>
+  ${ROOTS.map(
+    r =>
+      `<circle cx="${fx(r)}" cy="${fy(0)}" r="20" fill="${ROOT}" stroke="${BG_BOTTOM}" stroke-width="7"/>`,
+  ).join('')}
+</svg>`;
+fs.writeFileSync(out('assets/icon/feature-graphic.svg'), feature);
+const storePng = (svg, name, w, h) => {
+  const file = out('assets/store', name);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  execFileSync('rsvg-convert', ['-w', w, '-h', h, '-o', file, svg].map(String));
+  execFileSync('magick', [
+    file,
+    '-alpha',
+    'off',
+    '-strip',
+    '-define',
+    'png:color-type=2',
+    file,
+  ]);
+};
+storePng(out('assets/icon/icon.svg'), 'play-icon-512.png', 512, 512);
+storePng(
+  out('assets/icon/feature-graphic.svg'),
+  'play-feature-1024x500.png',
+  FW,
+  FH,
 );
 
 console.log('icons written');
