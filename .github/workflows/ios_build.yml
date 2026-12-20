@@ -118,8 +118,8 @@ jobs:
 
             <key>provisioningProfiles</key>
             <dict>
-              <key>kr.co.jedaeroweb</key>
-              <string>numerical_analysis_app</string>
+              <key>kr.co.jedaeroweb.na</key>
+              <string>numerical_analysis</string>
             </dict>
 
             <key>destination</key>
@@ -150,7 +150,7 @@ jobs:
             CODE_SIGN_STYLE=Manual \
             DEVELOPMENT_TEAM=${{ secrets.APPLE_TEAM_ID }} \
             PRODUCT_BUNDLE_IDENTIFIER=kr.co.jedaeroweb.na \
-            PROVISIONING_PROFILE_SPECIFIER="numerical_analysis_app" \
+            PROVISIONING_PROFILE_SPECIFIER="numerical_analysis" \
             CODE_SIGN_IDENTITY="Apple Distribution" \
             archive \
             -verbose \
