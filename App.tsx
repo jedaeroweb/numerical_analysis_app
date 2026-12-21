@@ -13,6 +13,7 @@ import {
   View,
   type ScrollViewInstance,
 } from 'react-native';
+import BootSplash from 'react-native-bootsplash';
 import mobileAds from 'react-native-google-mobile-ads';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { AdBanner } from './src/components/AdBanner';
@@ -54,6 +55,11 @@ function Main({ equations }: { equations: string[] | null }) {
   const { page, navigate } = useI18n();
   const { name, colors } = useTheme();
   const scroll = useRef<ScrollViewInstance>(null);
+
+  // 설정을 읽고 첫 화면을 그린 뒤에 스플래시를 닫는다.
+  useEffect(() => {
+    BootSplash.hide({ fade: true }).catch(() => {});
+  }, []);
 
   // 다른 페이지에서 뒤로 가기를 누르면 첫 화면으로 돌아온다.
   useEffect(() => {

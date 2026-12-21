@@ -115,6 +115,13 @@ const background = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108
     .join('')}
 </svg>`;
 
+// 스플래시 로고: 배경색(BG_BOTTOM) 위에 얹으므로 투명하게, 작은 크기에서도 보이게 격자는 뺀다.
+// 크기별 이미지는 npm run splash 가 만든다.
+const splash = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  ${graph(12, 12, 1000, { grid: false })}
+</svg>`;
+
+fs.writeFileSync(out('assets/icon/splash.svg'), splash);
 fs.writeFileSync(out('assets/icon/icon.svg'), full);
 fs.writeFileSync(out('assets/icon/foreground.svg'), foreground);
 fs.writeFileSync(out('assets/icon/background.svg'), background);
